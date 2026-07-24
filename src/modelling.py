@@ -2,7 +2,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler, OneHotEncoder, OrdinalEncoder
 from sklearn.model_selection import train_test_split, RandomizedSearchCV, TunedThresholdClassifierCV
-from sklearn.metrics import accuracy_score, confusion_matrix, roc_auc_score, classification_report, roc_curve
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 
 class ModelTraining:
     def __init__(
@@ -139,3 +139,4 @@ class ModelTraining:
         print(f"Confusion Matrix:\n{confusion_matrix(self.y_test, test_predictions)}")
         if report:
             print(f"Classification Report:\n{classification_report(self.y_test, test_predictions)}")
+
