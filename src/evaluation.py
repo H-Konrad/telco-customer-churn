@@ -1,4 +1,6 @@
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 from sklearn.metrics import (
     accuracy_score, confusion_matrix, RocCurveDisplay, roc_curve, precision_score, 
     recall_score, f1_score, ConfusionMatrixDisplay, precision_recall_curve, PrecisionRecallDisplay,
@@ -94,4 +96,36 @@ def plot_roc_auc(
     )
 
     chart.plot(ax = ax)
+    ax.set_title(title)
+
+def plot_feature_importance(
+        model,
+        ax,
+        title
+    ):
+    if title == "Logistic Regression":
+        importances = np.abs(model.estimator_.named_steps["model"].coef_[0])
+    else:
+        importances = model.estimator_.named_steps["model"].feature_importances_
+
+    preprocessor = model.estimator_.named_steps["preprocessor"]
+    column_names = preprocessor.get_feature_names_out()
+
+    importance_df = pd.DataFrame({
+        "Feature": column_names,
+        "Importance": importances
+    })
+
+    importance_df["Feature"] = importance_df["Feature"].str.split("__").str[1]
+
+    top_10 = importance_df.sort_values(
+        by = "Importance",
+        ascending = False
+    ).head(10)
+
+    ax.barh(
+        y = top_10["Feature"],
+        width = top_10["Importance"]
+    )
+
     ax.set_title(title)
