@@ -128,4 +128,5 @@ def plot_feature_importance(
         width = top_10["Importance"]
     )
 
-    ax.set_title(title)
+    ax.set_title(f"Top 10 {title} Features")
+    ax.set_ylabel("Feature")
