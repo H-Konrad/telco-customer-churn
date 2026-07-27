@@ -140,3 +140,28 @@ class ModelTraining:
         if report:
             print(f"Classification Report:\n{classification_report(self.y_test, test_predictions)}")
 
+
+def run_models(
+        model_configs,
+        scoring = "recall"
+    ):
+    for name, (model, params) in model_configs.items():
+        print(f"MODEL: {name}\n--------------------------\n")
+        model.train()
+        model.evaluate()
+
+        if params:
+            print("\nOPTIMISE\n--------------------------\n")
+            model.optimise(
+                params = params,
+                scoring = scoring
+            )
+            model.evaluate()
+
+        print("\nTHRESHOLD\n--------------------------\n")
+        model.threshold()
+        model.evaluate(
+            report = True
+        )
+
+        print("--------------------------")
