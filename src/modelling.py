@@ -4,6 +4,8 @@ from sklearn.preprocessing import StandardScaler, OneHotEncoder, OrdinalEncoder
 from sklearn.model_selection import train_test_split, RandomizedSearchCV, TunedThresholdClassifierCV
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 
+import joblib
+
 class ModelTraining:
     def __init__(
             self, 
@@ -141,6 +143,7 @@ class ModelTraining:
             print(f"Classification Report:\n{classification_report(self.y_test, test_predictions)}")
 
 
+
 def run_models(
         model_configs,
         scoring = "recall"
@@ -165,3 +168,8 @@ def run_models(
         )
 
         print("--------------------------")
+
+
+
+def save_model(model, file_path):
+    joblib.dump(model, file_path)
