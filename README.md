@@ -39,13 +39,13 @@ The final models compared were:
 
 ![Confusion Matrices](https://github.com/user-attachments/assets/93aa5496-2aca-43ae-80a7-f7504995aaff)
 
-#### Shap Analysis
+#### SHAP Analysis
 
 ![Shap Analysis](https://github.com/user-attachments/assets/31de1e7b-3ba9-4683-b948-5e64e0903278)
 
 ### Key Findings
 
-- Logistic Regression with feature set one achieved the strongest overall performance, while XGBoost obtained a slightly higher churn recall.
+- Logistic Regression with FS1 achieved the strongest overall performance of any model, while XGBoost obtained a slightly higher churn recall.
 - Contract type, customer tenure, and fibre optic internet service were identified as the strongest predictors of customer churn.  
 - SHAP analysis showed that customers on Month-to-month contracts were substantially more likely to churn compared with two-year contracts, which are strongly associated with customer retention. 
 - Most of the most influential variables describe customer history rather than factors a business can directly control, highlighting a common challenge in churn prediction.  
@@ -61,6 +61,7 @@ The final models compared were:
 - SHAP
 - Matplotlib
 - Seaborn
+
 - Jupyter Notebook
 - Git
 
