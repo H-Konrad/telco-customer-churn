@@ -32,10 +32,14 @@ The final models compared were:
 
 ## Results
 
+#### Metrics
+
 | Model | Accuracy | Precision | Recall | F1 | ROC AUC |
 |-------|---------:|----------:|-------:|---:|--------:|
 | Logistic Regression FS1 | 0.759 | 0.531 | 0.799 | 0.638 | 0.85 |
 | XGBoost FS2 | 0.745 | 0.513 | 0.810 | 0.628 | 0.84 |
+
+#### Confusion Matrices
 
 ![Confusion Matrices](https://github.com/user-attachments/assets/93aa5496-2aca-43ae-80a7-f7504995aaff)
 
