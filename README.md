@@ -39,9 +39,30 @@ The final models compared were:
 
 ![Confusion Matrices](https://github.com/user-attachments/assets/93aa5496-2aca-43ae-80a7-f7504995aaff)
 
+#### Shap Analysis
+
 ![Shap Analysis](https://github.com/user-attachments/assets/31de1e7b-3ba9-4683-b948-5e64e0903278)
 
 ### Key Findings
+
+- Logistic Regression with feature set one achieved the strongest overall performance, while XGBoost obtained a slightly higher churn recall.
+- Contract type, customer tenure, and fibre optic internet service were identified as the strongest predictors of customer churn.  
+- SHAP analysis showed that customers on Month-to-month contracts were substantially more likely to churn compared with two-year contracts, which are strongly associated with customer retention. 
+- Most of the most influential variables describe customer history rather than factors a business can directly control, highlighting a common challenge in churn prediction.  
+- Customers with only phone services showed a retention rate of approximately 93%, demonstrating that different customer groups behave very differently. This suggests that customer segmentation using clustering would be a necessary next step to tailor retention strategies to specific customer segments.   
+
+## Technologies
+
+- Python
+- Pandas
+- NumPy
+- scikit-learn
+- XGBoost
+- SHAP
+- Matplotlib
+- Seaborn
+- Jupyter Notebook
+- Git
 
 ## Repository Structure 
 
@@ -52,3 +73,16 @@ The final models compared were:
 - requirements.txt
 - README.md
 
+## How to Run
+
+1. Clone the repository.
+2. Install the required dependencies.
+3. Download the [Kaggle dataset](https://www.kaggle.com/datasets/blastchar/telco-customer-churn/data).
+4. Run the notebooks in numerical order.
+
+## Future Work
+
+ - Perform customer segmentation using clustering to develop targeted retention strategies. 
+- Investigate retention optimisation by using the models to simulate how changes to controllable business variables affect customers' probability of churning.  
+- Explore additional features and machine learning techniques to improve model performance.
+- Validate retention strategies using business experiments followed by A/B testing.
