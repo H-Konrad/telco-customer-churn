@@ -2,7 +2,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 from xgboost import XGBClassifier
 
-from modelling import ModelTraining
+from archive.modelling import ModelTraining
 
 def create_models(
         data, 
