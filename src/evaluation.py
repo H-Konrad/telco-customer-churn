@@ -7,6 +7,14 @@ from sklearn.metrics import (
     roc_auc_score
 )
 
+def evaluate_model(model, X_test, y_test):
+    predictions = model.predict(X_test)
+    probabilities = model.predict_proba(X_test)[:, 1]
+
+    print(f"Accuracy: {accuracy_score(y_test, predictions):.4f}")
+    print(f"ROC-AUC: {roc_auc_score(y_test, probabilities):.4f}")
+    print(f"Confusion Matrix:\n{confusion_matrix(y_test, predictions)}")
+
 def get_metrics(
         model,
         X_test,
