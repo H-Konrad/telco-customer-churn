@@ -12,8 +12,8 @@ from sklearn.preprocessing import StandardScaler, OneHotEncoder, OrdinalEncoder
 from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.calibration import CalibratedClassifierCV
 
-from preprocessing import clean_data, create_features, divide_features
-from evaluation import evaluate_model
+from src.preprocessing import clean_data, create_features, divide_features
+from src.evaluation import evaluate_model
 
 data_path = "data/clean_telco.parquet"
 
