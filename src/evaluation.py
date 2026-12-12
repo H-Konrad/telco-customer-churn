@@ -4,8 +4,9 @@ import pandas as pd
 from sklearn.metrics import (
     accuracy_score, confusion_matrix, RocCurveDisplay, roc_curve, precision_score, 
     recall_score, f1_score, ConfusionMatrixDisplay, precision_recall_curve, PrecisionRecallDisplay,
-    roc_auc_score
+    roc_auc_score, average_precision_score, brier_score_loss, log_loss
 )
+from sklearn.calibration import CalibrationDisplay
 
 def evaluate_model(model, X_test, y_test):
     predictions = model.predict(X_test)
@@ -15,18 +16,26 @@ def evaluate_model(model, X_test, y_test):
     print(f"ROC-AUC: {roc_auc_score(y_test, probabilities):.4f}")
     print(f"Confusion Matrix:\n{confusion_matrix(y_test, predictions)}")
 
-def get_metrics(
-        model,
-        X_test,
-        y_test
-    ):
+def get_metrics(model, X_test, y_test):
     predictions = model.predict(X_test)
+    probabilities = model.predict_proba(X_test)[:, 1]
 
     metrics = {
-        "Accuracy": round(accuracy_score(y_test, predictions), 3),
-        "Precision": round(precision_score(y_test, predictions), 3),
-        "Recall": round(recall_score(y_test, predictions), 3),
-        "F1 Score": round(f1_score(y_test, predictions), 3)
+        "Accuracy": accuracy_score(y_test, predictions),
+        "Precision": precision_score(y_test, predictions),
+        "Recall": recall_score(y_test, predictions),
+        "F1 Score": f1_score(y_test, predictions),
+        "Average Precision": average_precision_score(y_test, probabilities)
+    }
+
+    return metrics
+
+def get_calibration_metrics(model, X_test, y_test):
+    probabilities = model.predict_proba(X_test)[:, 1]
+
+    metrics = {
+        "Brier Score": brier_score_loss(y_test, probabilities),
+        "Log Loss": log_loss(y_test, probabilities)
     }
 
     return metrics
@@ -54,14 +63,20 @@ def plot_confusion_matrix(
     ax.tick_params(axis = "y", rotation = 90)
     
 def plot_precision_recall(
-    model, 
-    X_test,
-    y_test, 
-    ax,
-    title = None,
-    label = None
+        model, 
+        X_test,
+        y_test, 
+        ax,
+        title = "Precision vs Recall",
+        label = None
     ):
     y_score = model.predict_proba(X_test)[:, 1]
+
+    average_precision = average_precision_score(
+        y_true = y_test,
+        y_score = y_score
+    )
+
     precision, recall, _ = precision_recall_curve(
         y_true = y_test,
         y_score = y_score,
@@ -71,6 +86,7 @@ def plot_precision_recall(
     chart = PrecisionRecallDisplay(
         precision = precision,
         recall = recall,
+        average_precision = average_precision,
         name = label
     )
 
@@ -78,12 +94,12 @@ def plot_precision_recall(
     ax.set_title(title)
 
 def plot_roc_auc(
-    model, 
-    X_test,
-    y_test, 
-    ax,
-    title = None,
-    label = None
+        model, 
+        X_test,
+        y_test, 
+        ax,
+        title = "ROC Curve Comparison",
+        label = None
     ):
     y_score = model.predict_proba(X_test)[:, 1]
     auc = roc_auc_score(
@@ -104,6 +120,26 @@ def plot_roc_auc(
     )
 
     chart.plot(ax = ax)
+    ax.set_title(title)
+
+def plot_calibration(
+        model,
+        X_test,
+        y_test,
+        ax,
+        title,
+        label
+    ):
+    CalibrationDisplay.from_estimator(
+        estimator = model,
+        X = X_test,
+        y = y_test,
+        n_bins = 10,
+        strategy = "quantile",
+        name = label,
+        ax = ax
+    )
+
     ax.set_title(title)
 
 def plot_feature_importance(
