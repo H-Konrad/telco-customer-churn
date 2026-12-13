@@ -35,7 +35,8 @@ def get_calibration_metrics(model, X_test, y_test):
 
     metrics = {
         "Brier Score": brier_score_loss(y_test, probabilities),
-        "Log Loss": log_loss(y_test, probabilities)
+        "Log Loss": log_loss(y_test, probabilities),
+        "ROC AUC": roc_auc_score(y_test, probabilities)
     }
 
     return metrics
@@ -148,11 +149,11 @@ def plot_feature_importance(
         title
     ):
     if title == "Logistic Regression":
-        importances = np.abs(model.estimator_.named_steps["model"].coef_[0])
+        importances = np.abs(model.named_steps["model"].coef_[0])
     else:
-        importances = model.estimator_.named_steps["model"].feature_importances_
+        importances = model.named_steps["model"].feature_importances_
 
-    preprocessor = model.estimator_.named_steps["preprocessor"]
+    preprocessor = model.named_steps["preprocessor"]
     column_names = preprocessor.get_feature_names_out()
 
     importance_df = pd.DataFrame({
