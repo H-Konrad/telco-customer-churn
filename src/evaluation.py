@@ -7,6 +7,7 @@ from sklearn.metrics import (
     roc_auc_score, average_precision_score, brier_score_loss, log_loss
 )
 from sklearn.calibration import CalibrationDisplay
+import shap
 
 def evaluate_model(model, X_test, y_test):
     predictions = model.predict(X_test)
@@ -175,3 +176,20 @@ def plot_feature_importance(
 
     ax.set_title(f"Top 10 {title} Features")
     ax.set_ylabel("Feature")
+
+def calculate_shap_values(model, X_test):
+    preprocessor = model.named_steps["preprocessor"]
+    estimator = model.named_steps["model"]
+    X_transformed = preprocessor.transform(X_test)
+    feature_names = preprocessor.get_feature_names_out()
+
+    feature_names = [name.split("__")[1] for name in feature_names]
+
+    explainer = shap.TreeExplainer(
+        model = estimator,
+        feature_names = feature_names
+    )
+    
+    shap_values = explainer(X_transformed)
+
+    return shap_values
