@@ -65,29 +65,14 @@ The final models compared were:
 - SHAP
 - Matplotlib
 - Seaborn
-
 - Jupyter Notebook
 - Git
 
 ## Repository Structure 
 
-- data/              # Original and processed datasets (not included)
-- models/            # Saved trained models (not included)
-- notebooks/         # Project notebooks covering the ML workflow
-- src/               # Reusable modelling and evaluation code
-- requirements.txt
-- README.md
-
-## How to Run
-
-1. Clone the repository.
-2. Install the required dependencies.
-3. Download the [Kaggle dataset](https://www.kaggle.com/datasets/blastchar/telco-customer-churn/data).
-4. Run the notebooks in numerical order.
-
-## Future Work
-
- - Perform customer segmentation using clustering to develop targeted retention strategies. 
-- Investigate retention optimisation by using the models to simulate how changes to controllable business variables affect customers' probability of churning.  
-- Explore additional features and machine learning techniques to improve model performance.
-- Validate retention strategies using business experiments followed by A/B testing.
+- data/ - Datasets
+- models/ - Saved machine learning models
+- notebooks/ - Data cleaning, EDA, feature engineering, model evaluation and customer analysis
+- src/ - Reusable code
+- requirements.txt - Project dependencies
+- README.md - Project documentation
